@@ -1,0 +1,46 @@
+{
+  "name": "dsh-zlibrary",
+  "version": "0.2.0",
+  "description": "在 DSH 左侧工具栏加入 Z-Library 书库面板，支持镜像搜索、登录下载、额度查看，以及可离线搜索的电子书宝库索引。",
+  "icon": "icon.svg",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json"
+  },
+  "files": [
+    "icon.svg",
+    "lib/index.js",
+    "lib/client.js",
+    "locale/en.json",
+    "locale/zh.json",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ],
+      "platform": "web"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "plugin",
+    "zlibrary",
+    "books",
+    "download"
+  ],
+  "license": "MIT"
+}
